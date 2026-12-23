@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stitch Rite｜手工編織三明治彩妝包</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            toast: '#C68B59',
+            crumb: '#FBF6EE',
+            oat: '#E8DEC8',
+            espresso: '#4A3222',
+            tomato: '#E04F45',
+            lettuce: '#7EC832',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            display: ['"Fraunces"', '"Noto Sans TC"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .yarn-bg {
+      background-image: radial-gradient(#d8c7ab 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    .faq-item.open .faq-answer {
+      max-height: 260px;
+    }
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="bg-crumb text-espresso antialiased selection:bg-lettuce/30">
+
+  <!-- 頂部導覽列 -->
+  <header class="sticky top-0 z-50 bg-crumb/90 backdrop-blur border-b border-oat">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-full bg-toast text-crumb flex items-center justify-center font-display font-bold text-lg shadow-sm">S</span>
+        <div class="leading-tight">
+          <span class="font-display font-bold text-lg tracking-tight block">Stitch Rite</span>
+          <span class="text-[11px] text-espresso/60">Handmade Crochet</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-espresso/80">
+        <a href="#features" class="hover:text-toast transition">商品亮點</a>
+        <a href="#showcase" class="hover:text-toast transition">多角展示</a>
+        <a href="#reviews" class="hover:text-toast transition">買家評價</a>
+        <a href="#pricing" class="hover:text-toast transition">預訂方案</a>
+        <a href="#faq" class="hover:text-toast transition">常見問題</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#pricing" class="hidden sm:inline-flex items-center gap-1.5 bg-espresso text-crumb text-sm font-medium px-4 py-2 rounded-full hover:bg-toast transition">
+          查看方案
+        </a>
+        <button id="menuBtn" class="md:hidden p-2 rounded-lg hover:bg-oat/60" aria-label="開啟選單">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- 手機版選單 -->
+    <div id="mobileMenu" class="hidden md:hidden bg-crumb border-b border-oat px-4 py-3 space-y-2 text-sm">
+      <a href="#features" class="block py-1.5 hover:text-toast">商品亮點</a>
+      <a href="#showcase" class="block py-1.5 hover:text-toast">多角展示</a>
+      <a href="#reviews" class="block py-1.5 hover:text-toast">買家評價</a>
+      <a href="#pricing" class="block py-1.5 hover:text-toast">預訂方案</a>
+      <a href="#faq" class="block py-1.5 hover:text-toast">常見問題</a>
+      <a href="#pricing" class="block mt-2 text-center bg-espresso text-crumb py-2 rounded-full">查看方案</a>
+    </div>
+  </header>
+
+  <!-- 首屏視覺區 -->
+  <section class="yarn-bg border-b border-oat">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 lg:py-20 grid lg:grid-cols-2 gap-10 items-center">
+      <div class="space-y-6">
+        <div class="inline-flex items-center gap-2 bg-white border border-oat px-3.5 py-1.5 rounded-full text-xs font-medium text-espresso/80 shadow-xs">
+          <span class="w-2.5 h-2.5 rounded-full bg-lettuce"></span>
+          <span>100% 手鉤棉線・限量手作工坊</span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-bold leading-tight tracking-tight">
+          把早午餐的療癒，<br />
+          裝進你的<span class="text-toast">三明治彩妝包</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-espresso/75 leading-relaxed max-w-xl">
+          受夠了塑膠化妝包扁塌、難找口紅又毫無記憶點？Stitch Rite 以厚實鉤織還原酥脆吐司邊、鮮紅番茄與波浪生菜，拉開拉鍊就能裝下日常彩妝與隨身小物。
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3.5">
+          <a href="#pricing" class="inline-flex items-center gap-2 bg-tomato text-white font-medium px-6 py-3.5 rounded-full hover:bg-tomato/90 transition shadow-sm">
+            瀏覽預訂方案 <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+          <a href="#showcase" class="inline-flex items-center gap-2 bg-white border border-oat text-espresso font-medium px-6 py-3.5 rounded-full hover:bg-oat/40 transition">
+            查看多角度細節
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-oat/80 max-w-md text-center sm:text-left">
+          <div>
+            <p class="font-display text-2xl font-bold text-espresso">4.9 ★</p>
+            <p class="text-xs text-espresso/60">手作市集好評</p>
+          </div>
+          <div>
+            <p class="font-display text-2xl font-bold text-espresso">30+ 針</p>
+            <p class="text-xs text-espresso/60">單件純手工耗時</p>
+          </div>
+          <div>
+            <p class="font-display text-2xl font-bold text-espresso">6 件組</p>
+            <p class="text-xs text-espresso/60">輕鬆收納彩妝品</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 主視覺卡片（替換為你的實際圖片路徑或託管網址） -->
+      <div class="relative">
+        <div class="bg-gradient-to-br from-oat via-white to-toast/20 rounded-3xl border border-oat p-6 sm:p-8 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-medium px-3 py-1 rounded-full bg-espresso text-crumb">Stitch Rite 織標認證</span>
+            <span class="text-xs text-espresso/60">可放氣墊・唇釉・護手霜</span>
+          </div>
+          <div class="aspect-[4/3] rounded-2xl bg-white/80 flex items-center justify-center overflow-hidden p-4">
+            <img
+              src="(去背)手工編織彩妝包與繽紛化妝品.png"
+              alt="Stitch Rite 手工編織三明治彩妝包裝滿化妝品"
+              class="max-h-full w-auto object-contain drop-shadow-md"
+            />
+          </div>
+          <div class="mt-4 flex items-center justify-between text-xs text-espresso/70">
+            <span>配色：燕麥米白 × 吐司棕 × 番茄紅 × 生菜綠</span>
+            <span class="font-medium text-tomato">現正接單中</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 核心亮點 -->
+  <section id="features" class="py-16 lg:py-20 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <p class="text-xs font-bold uppercase tracking-widest text-toast mb-2">Why Stitch Rite</p>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold">不只可愛，更懂日常收納的真實需求</h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl border border-oat p-6 hover:border-toast/60 transition">
+        <div class="w-11 h-11 rounded-xl bg-toast/15 text-toast flex items-center justify-center mb-4">
+          <i data-lucide="sparkles" class="w-5 h-5"></i>
+        </div>
+        <h3 class="font-bold text-lg mb-2">立體層次鉤織造型</h3>
+        <p class="text-sm text-espresso/70 leading-relaxed">
+          以密實短針勾勒吐司本體，搭配波浪花邊生菜與鮮紅番茄層，放在書桌或包包裡都是吸睛焦點。
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-oat p-6 hover:border-toast/60 transition">
+        <div class="w-11 h-11 rounded-xl bg-lettuce/20 text-espresso flex items-center justify-center mb-4">
+          <i data-lucide="package-check" class="w-5 h-5"></i>
+        </div>
+        <h3 class="font-bold text-lg mb-2">厚實緩衝、容量剛好</h3>
+        <p class="text-sm text-espresso/70 leading-relaxed">
+          棉線自帶柔軟厚度，能溫柔包覆氣墊粉餅、唇膏、迷你香水與充電線，減少碰撞摩擦。
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-oat p-6 hover:border-toast/60 transition">
+        <div class="w-11 h-11 rounded-xl bg-tomato/15 text-tomato flex items-center justify-center mb-4">
+          <i data-lucide="badge-check" class="w-5 h-5"></i>
+        </div>
+        <h3 class="font-bold text-lg mb-2">滑順拉鍊與品牌織標</h3>
+        <p class="text-sm text-espresso/70 leading-relaxed">
+          側邊縫製 Stitch Rite 專屬織標，搭配輕巧白系拉鍊，單手開合不卡線，送禮自用都體面。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 多角度展示 -->
+  <section id="showcase" class="py-16 lg:py-20 bg-oat/45 border-y border-oat">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-toast mb-2">Gallery</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold">360° 細節檢視</h2>
+        </div>
+        <p class="text-sm text-espresso/70 max-w-md">
+          點擊下方縮圖切換視角，近距離查看針法密度、拉鍊開合與滿載收納狀態。
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 bg-white rounded-3xl border border-oat p-6 sm:p-10 flex flex-col items-center justify-center min-h-[340px]">
+          <img
+            id="galleryMainImg"
+            src="(去背)手工編織彩妝包與繽紛化妝品.png"
+            alt="商品主視角展示"
+            class="max-h-72 w-auto object-contain transition duration-300"
+          />
+          <p id="galleryCaption" class="mt-4 text-sm font-medium text-espresso/80">
+            大容量實測：可同時容納氣墊、唇釉與護手霜
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-3.5">
+          <button type="button" data-src="(去背)手工編織彩妝包與繽紛化妝品.png" data-caption="大容量實測：可同時容納氣墊、唇釉與護手霜" class="thumb-btn active-thumb bg-white rounded-2xl border-2 border-toast p-3 flex flex-col items-center gap-2 transition">
+            <img src="(去背)手工編織彩妝包與繽紛化妝品.png" alt="滿載化妝品視角" class="h-20 w-auto object-contain" />
+            <span class="text-xs font-medium">滿載收納</span>
+          </button>
+
+          <button type="button" data-src="(去背)上正面.png" data-caption="正視角：清晰呈現 Stitch Rite 織標與雙層餡料線條" class="thumb-btn bg-white rounded-2xl border border-oat p-3 flex flex-col items-center gap-2 hover:border-toast transition">
+            <img src="(去背)上正面.png" alt="正視角" class="h-20 w-auto object-contain" />
+            <span class="text-xs font-medium">上正面</span>
+          </button>
+
+          <button type="button" data-src="(去背)上面.png" data-caption="微開視角：拉鍊開口順暢，方便拿取小物" class="thumb-btn bg-white rounded-2xl border border-oat p-3 flex flex-col items-center gap-2 hover:border-toast transition">
+            <img src="(去背)上面.png" alt="微開視角" class="h-20 w-auto object-contain" />
+            <span class="text-xs font-medium">微開視角</span>
+          </button>
+
+          <button type="button" data-src="(去背)上面關.png" data-caption="閉合視角：波浪生菜與番茄邊緣貼合俐落" class="thumb-btn bg-white rounded-2xl border border-oat p-3 flex flex-col items-center gap-2 hover:border-toast transition">
+            <img src="(去背)上面關.png" alt="閉合視角" class="h-20 w-auto object-contain" />
+            <span class="text-xs font-medium">閉合視角</span>
+          </button>
+
+          <button type="button" data-src="(去背)側面.png" data-caption="側面厚度：立體吐司側邊支撐包身不軟塌" class="thumb-btn col-span-2 sm:col-span-1 lg:col-span-2 bg-white rounded-2xl border border-oat p-3 flex flex-col items-center gap-2 hover:border-toast transition">
+            <img src="(去背)側面.png" alt="側面視角" class="h-20 w-auto object-contain" />
+            <span class="text-xs font-medium">側面輪廓</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 買家評價 -->
+  <section id="reviews" class="py-16 lg:py-20 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <p class="text-xs font-bold uppercase tracking-widest text-toast mb-2">Testimonials</p>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold">打開包包那一刻，心情先亮一半</h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <article class="bg-white rounded-2xl border border-oat p-6 flex flex-col justify-between">
+        <p class="text-sm text-espresso/80 leading-relaxed mb-5">
+          「原本以為只是拍照好看，結果氣墊、兩支唇釉跟眼藥水都能塞進去！每次在咖啡廳補妝都被問在哪買的。」
+        </p>
+        <div class="text-xs">
+          <p class="font-bold text-espresso">林小姐・平面設計師</p>
+          <p class="text-espresso/55">購入：經典三明治單入</p>
+        </div>
+      </article>
+
+      <article class="bg-white rounded-2xl border border-oat p-6 flex flex-col justify-between">
+        <p class="text-sm text-espresso/80 leading-relaxed mb-5">
+          「針目非常整齊，吐司邊跟生菜的配色完全沒有廉價感。送給閨蜜當生日禮物，她直接笑出來。」
+        </p>
+        <div class="text-xs">
+          <p class="font-bold text-espresso">陳先生・選品店採購</p>
+          <p class="text-espresso/55">購入：雙入送禮組</p>
+        </div>
+      </article>
+
+      <article class="bg-white rounded-2xl border border-oat p-6 flex flex-col justify-between">
+        <p class="text-sm text-espresso/80 leading-relaxed mb-5">
+          「我拿來當 3C 配件包也很剛好，充電頭跟傳輸線不會打結，棉線手感暖暖的很療癒。」
+        </p>
+        <div class="text-xs">
+          <p class="font-bold text-espresso">張同學・插畫系學生</p>
+          <p class="text-espresso/55">購入：經典三明治單入</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 價格方案 -->
+  <section id="pricing" class="py-16 lg:py-20 bg-oat/45 border-t border-oat">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="text-xs font-bold uppercase tracking-widest text-toast mb-2">Bundles</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold">選擇你的手作預訂方案</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-3xl border border-oat p-8 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold text-toast uppercase">Single</span>
+            <h3 class="font-display text-2xl font-bold mt-1">經典三明治單入</h3>
+            <p class="font-display text-4xl font-bold mt-4">NT$ 680 <span class="text-sm font-sans font-normal text-espresso/60">/ 件</span></p>
+            <ul class="mt-6 space-y-3 text-sm text-espresso/80">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-lettuce"></i> Stitch Rite 手鉤三明治彩妝包 × 1</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-lettuce"></i> 防塵棉布束口袋包裝</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-lettuce"></i> 手作保養小卡</li>
+            </ul>
+          </div>
+          <a href="https://forms.gle/6BANuem2HT3nLduZ6" target="_blank" rel="noopener noreferrer" class="mt-8 block text-center py-3 rounded-full border border-espresso font-medium hover:bg-espresso hover:text-crumb transition">
+            了解製作與出貨說明
+          </a>
+        </div>
+
+        <div class="bg-espresso text-crumb rounded-3xl p-8 flex flex-col justify-between shadow-md">
+          <div>
+            <span class="inline-block text-xs font-bold bg-tomato text-white px-3 py-1 rounded-full">最受歡迎・省 NT$ 160</span>
+            <h3 class="font-display text-2xl font-bold mt-3">早午餐雙入送禮組</h3>
+            <p class="font-display text-4xl font-bold mt-4">NT$ 1,200 <span class="text-sm font-sans font-normal text-crumb/70">/ 2 件</span></p>
+            <ul class="mt-6 space-y-3 text-sm text-crumb/85">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-lettuce"></i> Stitch Rite 手鉤三明治彩妝包 × 2</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-lettuce"></i> 烘焙紙風格禮盒＋手寫祝福卡</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-lettuce"></i> 優先排單製作與免運優惠</li>
+            </ul>
+          </div>
+          <a href="https://forms.gle/6BANuem2HT3nLduZ6" target="_blank" rel="noopener noreferrer" class="mt-8 block text-center py-3 rounded-full bg-lettuce text-espresso font-bold hover:brightness-105 transition">
+            了解製作與出貨說明
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常見問題 -->
+  <section id="faq" class="py-16 lg:py-20 bg-crumb border-t border-oat">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-10">
+        <p class="text-xs font-bold uppercase tracking-widest text-toast mb-2">FAQ</p>
+        <h2 class="font-display text-3xl font-bold">常見問題</h2>
+      </div>
+
+      <div class="space-y-3">
+        <div class="faq-item bg-white rounded-2xl border border-oat overflow-hidden">
+          <button type="button" class="faq-trigger w-full px-6 py-4 text-left font-medium flex items-center justify-between">
+            <span>彩妝包弄髒了可以清洗嗎？</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 transition-transform"></i>
+          </button>
+          <div class="faq-answer px-6 text-sm text-espresso/75">
+            <p class="pb-4">建議局部沾取中性清潔劑輕柔按壓擦拭，並於陰涼處平放晾乾；避免機洗、烘衣或大力扭轉，以維持吐司與花邊造型。</p>
+          </div>
+        </div>
+
+        <div class="faq-item bg-white rounded-2xl border border-oat overflow-hidden">
+          <button type="button" class="faq-trigger w-full px-6 py-4 text-left font-medium flex items-center justify-between">
+            <span>每件商品的針目與花邊會完全一樣嗎？</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 transition-transform"></i>
+          </button>
+          <div class="faq-answer px-6 text-sm text-espresso/75">
+            <p class="pb-4">因為是純手工一針一線鉤織，生菜波浪與番茄邊緣會帶有細微的職人手作溫度，這也是每顆三明治獨一無二的地方。</p>
+          </div>
+        </div>
+
+        <div class="faq-item bg-white rounded-2xl border border-oat overflow-hidden">
+          <button type="button" class="faq-trigger w-full px-6 py-4 text-left font-medium flex items-center justify-between">
+            <span>預訂後大約多久會出貨？</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 transition-transform"></i>
+          </button>
+          <div class="faq-answer px-6 text-sm text-espresso/75">
+            <p class="pb-4">手作排單約 5–10 個工作天（依訂單量調整），完成後會寄出出貨通知信。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 頁尾 -->
+  <footer class="bg-espresso text-crumb/80 py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <p class="font-display font-bold text-crumb">Stitch Rite 手作編織工坊</p>
+      <p class="text-xs text-crumb/60">© 2026 Stitch Rite. All rights reserved. · 聯絡信箱：hello@stitchrite.example</p>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    // 手機選單
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    // 多角度縮圖切換
+    const mainImg = document.getElementById('galleryMainImg');
+    const caption = document.getElementById('galleryCaption');
+    document.querySelectorAll('.thumb-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.thumb-btn').forEach((b) => {
+          b.classList.remove('border-2', 'border-toast');
+          b.classList.add('border', 'border-oat');
+        });
+        btn.classList.remove('border', 'border-oat');
+        btn.classList.add('border-2', 'border-toast');
+        mainImg.src = btn.dataset.src;
+        caption.textContent = btn.dataset.caption;
+      });
+    });
+
+    // FAQ 手風琴
+    document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        trigger.parentElement.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>
